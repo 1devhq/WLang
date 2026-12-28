@@ -1,0 +1,9 @@
+// A WC function called by WPY.
+int64_t scale(int64_t value, int64_t factor) {
+    return value * factor;
+}
+
+// WC can also call back into an exported WPY function.
+int64_t roundtrip(int64_t x) {
+    return wcall("logic", "increment", x);
+}
