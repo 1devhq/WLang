@@ -1,6 +1,8 @@
 # Wrob
 
-**Wrob 0.1.0 — Web browser for WLang.**
+**Wrob 0.1.0 — Historical Qt-based prototype.**
+
+The standalone [Wrob repository](https://github.com/1devhq/Wrob) is the planned home of the Brow-based successor.
 
 Wrob is an independent desktop browser written in C++17. It embeds Chromium
 through Qt WebEngine instead of relying on a system browser, JavaScript-based
@@ -81,4 +83,4 @@ remain separate.
 Wrob is an experimental browser, not a hardened daily driver. Keep Chromium
 and Qt packages current and do not trust it with sensitive browsing yet.
 
-Source licensing: [GPLv2 with a Wrob-only Qt linking exception](LICENSE-NOTICE.md).
+Source licensing: [1License 1.0 and third-party notices](LICENSE-NOTICE.md).
