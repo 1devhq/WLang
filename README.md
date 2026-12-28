@@ -9,7 +9,7 @@
 [Website](https://1devhq.github.io/WLang/) · [Architecture](#architecture) · [Languages](#language-catalog) · [Roadmap](#roadmap)
 
 ![Status](https://img.shields.io/badge/status-experimental-ecff70?style=flat-square&labelColor=14181d)
-![Languages](https://img.shields.io/badge/catalog_targets-86-ecff70?style=flat-square&labelColor=14181d)
+![Languages](https://img.shields.io/badge/catalog_targets-106-ecff70?style=flat-square&labelColor=14181d)
 ![Runtime](https://img.shields.io/badge/runtime-research-ecff70?style=flat-square&labelColor=14181d)
 
 </div>
@@ -57,7 +57,7 @@ flowchart TD
 
 ## Language catalog
 
-WC and WPY have experimental reference subsets. The remaining 83 language/instruction targets are planned; WFS is a separate proposed filesystem format. Naming is provisional.
+WC and WPY have experimental reference subsets. The remaining 83 language/instruction targets are planned; 19 filesystem targets and two virtual-memory backing targets are separate storage proposals. Naming is provisional.
 
 | Language | Source | Language | Source |
 | --- | --- | --- | --- |
@@ -131,6 +131,38 @@ WFS is a proposed literal filesystem image format and virtual filesystem subsyst
 - No automatic execution of files inside images.
 
 See [WFS 0.1 proposal](spec/WFS-0.1-PROPOSAL.md). WFS is not implemented.
+
+### Storage format catalog
+
+WLang proposes 19 filesystem targets and two virtual-memory backing targets. Filesystem adapters would interpret user-supplied virtual disk images inside a capability-controlled mount namespace; host filesystem access is not implied.
+
+| Target | Filesystem or storage model | Role |
+| --- | --- | --- |
+| WFS | Web Filesystem | Native proposed image |
+| WEXT4 | ext4 | Filesystem image adapter |
+| WBTRFS | Btrfs | Filesystem image adapter |
+| WXFS | XFS | Filesystem image adapter |
+| WF2FS | F2FS | Filesystem image adapter |
+| WBCACHEFS | bcachefs | Filesystem image adapter |
+| WZFS | ZFS | Filesystem image adapter |
+| WUFS | UFS | Filesystem image adapter |
+| WHAMMER2 | HAMMER2 | Filesystem image adapter |
+| WNTFS | NTFS | Filesystem image adapter |
+| WREFS | ReFS | Filesystem image adapter |
+| WAPFS | APFS | Filesystem image adapter |
+| WHFS | HFS | Filesystem image adapter |
+| WHFS+ | HFS+ | Filesystem image adapter |
+| WXHFS | HFSX (case-sensitive HFS+) | Filesystem image adapter |
+| WEXFAT | exFAT | Filesystem image adapter |
+| WFAT32 | FAT32 | Filesystem image adapter |
+| WISO9660 | ISO 9660 | Filesystem image adapter |
+| WSQUASHFS | SquashFS | Filesystem image adapter |
+| WSWAP | Linux-style virtual swap | Virtual memory backing |
+| WPAGINGFILE | Windows-style virtual paging file | Virtual memory backing |
+
+**WXHFS** is the WLang name for case-sensitive HFS Plus (the corresponding Apple format is HFSX; detect the case-sensitivity flag rather than assuming all HFSX images are case-sensitive). See [Apple TN1150](https://developer.apple.com/library/archive/technotes/tn/tn1150.html).
+
+**WSWAP and WPAGINGFILE** are proposed backing stores for guest virtual memory, not filesystems. They must never mount, read or alter the actual host OS swap partition or paging file. All external filesystem formats are planned; writable support, feature coverage and image validation will require separate specifications.
 
 ## Roadmap
 
