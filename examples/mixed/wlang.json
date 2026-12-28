@@ -1,0 +1,14 @@
+{
+  "abi": "wlang/0.1",
+  "modules": {
+    "math": {
+      "language": "WC", "source": "math.wc",
+      "exports": ["scale", "roundtrip"], "imports": ["logic"], "capabilities": []
+    },
+    "logic": {
+      "language": "WPY", "source": "logic.wpy",
+      "exports": ["main", "increment"], "imports": ["math"], "capabilities": ["console"]
+    }
+  },
+  "entry": ["logic", "main"]
+}
