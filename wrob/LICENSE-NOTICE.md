@@ -1,16 +1,7 @@
-# Wrob source licensing
+# Wrob prototype source licensing
 
-Wrob's original source in this directory is licensed under GNU GPL version 2
-(see the repository's [LICENSE](../LICENSE)), with the following additional
-permission solely for Wrob's original code:
+This directory contains Wrob's original Qt-based prototype. Its original material is provided under the repository's [1License 1.0](../LICENSE) from the licensing transition onward. Previously granted GPLv2 rights and the Wrob-only Qt linking permission remain applicable to copies released under those terms; see [the historical notice](https://github.com/1devhq/WLang/blob/4e21f8c6e13ecb7eddc9848b2d46fecd44a522ff/wrob/LICENSE-NOTICE.md).
 
-As a special exception, permission is granted to link Wrob with the Qt
-libraries (including Qt WebEngine) under their respective applicable licenses
-and distribute the resulting work, provided that all applicable obligations of
-the Qt and other third-party licenses are met. This exception does not change
-the license of any other WLang source and does not extend to third-party code.
+Qt and Chromium are separate system dependencies, not vendored by this project. Their copyright notices and licenses must be preserved independently. Review the applicable Qt and Chromium licenses before distributing a combined binary; 1License does not change third-party terms or guarantee compatibility. See [Qt WebEngine licensing](https://doc.qt.io/qt-6/qtwebengine-licensing.html).
 
-Qt and Chromium are system dependencies, not vendored in this repository.
-Their copyright notices and licenses must be preserved when distributing a
-build. Review the applicable Qt configuration and third-party licenses before
-redistributing binaries. See [Qt WebEngine licensing](https://doc.qt.io/qt-6/qtwebengine-licensing.html).
+The [standalone Wrob repository](https://github.com/1devhq/Wrob) is planned to replace this Qt-based prototype with Brow.
