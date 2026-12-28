@@ -48,6 +48,14 @@ Open http://127.0.0.1:8000/. The loopback-only development server executes the t
 
 Explore all five [Hello World showcase pages](https://1devhq.github.io/WLang/showcase/). Each includes the rendered native program result, its original source and a run command. A shared HTML/CSS template renders the native stdout as a website at build time. Regenerate the static showcase from the repository root with `python3 tools/generate_showcase.py`.
 
+## Wrob browser
+
+[Wrob](wrob/) is an independent Chromium-powered desktop browser written in
+C++ using Qt WebEngine. Its first experimental build includes tabs, a native
+address bar and an in-process WLang Lab for restricted WC, WCPP, WRS, WPY and
+WLUA source. Full language support and automatic web-module execution are not
+implemented. See [build and usage instructions](wrob/README.md).
+
 ## Try the first prototype
 
 Requires Python 3.10+; no third-party packages.
