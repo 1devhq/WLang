@@ -18,4 +18,4 @@ Treat source modules as untrusted. Avoid unrestricted native execution in a web 
 
 Open a GitHub issue for a design discussion, or submit a focused pull request with documentation and reproducible tests where applicable. Please be constructive and respectful.
 
-The website is static HTML in `docs/index.html`. No runtime is implemented yet.
+The website is static HTML in `docs/index.html`. The first reference runtime lives in `wlang/`; run `python3 -m unittest discover -s tests -v` before submitting changes.
