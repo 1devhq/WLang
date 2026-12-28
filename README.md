@@ -152,8 +152,8 @@ WLang proposes 20 filesystem targets and two virtual-memory backing targets. Fil
 | WAPFS | APFS | Filesystem image adapter |
 | WHFS | HFS | Filesystem image adapter |
 | WHFS+ | HFS+ | Filesystem image adapter |
-| WHFSX | HFSX (case-sensitive HFS+) | Filesystem image adapter |
-| WHFSX+ | Proposed HFSX extension | Experimental WLang-specific format |
+| WHFSX | HFSX (case mode from volume metadata) | Filesystem image adapter |
+| WHFSX+ | HFS Plus feature set with case-sensitive filenames (HFSX) | Case-sensitive compatibility profile |
 | WEXFAT | exFAT | Filesystem image adapter |
 | WFAT32 | FAT32 | Filesystem image adapter |
 | WISO9660 | ISO 9660 | Filesystem image adapter |
@@ -161,9 +161,9 @@ WLang proposes 20 filesystem targets and two virtual-memory backing targets. Fil
 | WSWAP | Linux-style virtual swap | Virtual memory backing |
 | WPAGINGFILE | Windows-style virtual paging file | Virtual memory backing |
 
-**WHFSX** is the WLang name for case-sensitive HFS Plus (the corresponding Apple format is HFSX; detect the case-sensitivity flag rather than assuming all HFSX images are case-sensitive). See [Apple TN1150](https://developer.apple.com/library/archive/technotes/tn/tn1150.html).
+**WHFSX** supports the HFSX disk format and detects the case mode from volume metadata. See [Apple TN1150](https://developer.apple.com/library/archive/technotes/tn/tn1150.html).
 
-**WHFSX+** is a proposed WLang-specific extension of WHFSX, not a separate established Apple disk format; its enhancements and compatibility remain to be specified.
+**WHFSX+** targets the HFS Plus feature set with mandatory case-sensitive filename comparison. It is a WLang compatibility profile of HFSX, not a new Apple on-disk format. Actual feature parity must be validated during implementation.
 
 **WSWAP and WPAGINGFILE** are proposed backing stores for guest virtual memory, not filesystems. They must never mount, read or alter the actual host OS swap partition or paging file. All external filesystem formats are planned; writable support, feature coverage and image validation will require separate specifications.
 
