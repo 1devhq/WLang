@@ -9,7 +9,7 @@
 [Website](https://1devhq.github.io/WLang/) · [Architecture](#architecture) · [Languages](#language-catalog) · [Roadmap](#roadmap)
 
 ![Status](https://img.shields.io/badge/status-experimental-ecff70?style=flat-square&labelColor=14181d)
-![Languages](https://img.shields.io/badge/catalog_targets-106-ecff70?style=flat-square&labelColor=14181d)
+![Languages](https://img.shields.io/badge/catalog_targets-107-ecff70?style=flat-square&labelColor=14181d)
 ![Runtime](https://img.shields.io/badge/runtime-research-ecff70?style=flat-square&labelColor=14181d)
 
 </div>
@@ -57,7 +57,7 @@ flowchart TD
 
 ## Language catalog
 
-WC and WPY have experimental reference subsets. The remaining 83 language/instruction targets are planned; 19 filesystem targets and two virtual-memory backing targets are separate storage proposals. Naming is provisional.
+WC and WPY have experimental reference subsets. The remaining 83 language/instruction targets are planned; 20 filesystem targets and two virtual-memory backing targets are separate storage proposals. Naming is provisional.
 
 | Language | Source | Language | Source |
 | --- | --- | --- | --- |
@@ -134,7 +134,7 @@ See [WFS 0.1 proposal](spec/WFS-0.1-PROPOSAL.md). WFS is not implemented.
 
 ### Storage format catalog
 
-WLang proposes 19 filesystem targets and two virtual-memory backing targets. Filesystem adapters would interpret user-supplied virtual disk images inside a capability-controlled mount namespace; host filesystem access is not implied.
+WLang proposes 20 filesystem targets and two virtual-memory backing targets. Filesystem adapters would interpret user-supplied virtual disk images inside a capability-controlled mount namespace; host filesystem access is not implied.
 
 | Target | Filesystem or storage model | Role |
 | --- | --- | --- |
@@ -152,7 +152,8 @@ WLang proposes 19 filesystem targets and two virtual-memory backing targets. Fil
 | WAPFS | APFS | Filesystem image adapter |
 | WHFS | HFS | Filesystem image adapter |
 | WHFS+ | HFS+ | Filesystem image adapter |
-| WXHFS | HFSX (case-sensitive HFS+) | Filesystem image adapter |
+| WHFSX | HFSX (case-sensitive HFS+) | Filesystem image adapter |
+| WHFSX+ | Proposed HFSX extension | Experimental WLang-specific format |
 | WEXFAT | exFAT | Filesystem image adapter |
 | WFAT32 | FAT32 | Filesystem image adapter |
 | WISO9660 | ISO 9660 | Filesystem image adapter |
@@ -160,7 +161,9 @@ WLang proposes 19 filesystem targets and two virtual-memory backing targets. Fil
 | WSWAP | Linux-style virtual swap | Virtual memory backing |
 | WPAGINGFILE | Windows-style virtual paging file | Virtual memory backing |
 
-**WXHFS** is the WLang name for case-sensitive HFS Plus (the corresponding Apple format is HFSX; detect the case-sensitivity flag rather than assuming all HFSX images are case-sensitive). See [Apple TN1150](https://developer.apple.com/library/archive/technotes/tn/tn1150.html).
+**WHFSX** is the WLang name for case-sensitive HFS Plus (the corresponding Apple format is HFSX; detect the case-sensitivity flag rather than assuming all HFSX images are case-sensitive). See [Apple TN1150](https://developer.apple.com/library/archive/technotes/tn/tn1150.html).
+
+**WHFSX+** is a proposed WLang-specific extension of WHFSX, not a separate established Apple disk format; its enhancements and compatibility remain to be specified.
 
 **WSWAP and WPAGINGFILE** are proposed backing stores for guest virtual memory, not filesystems. They must never mount, read or alter the actual host OS swap partition or paging file. All external filesystem formats are planned; writable support, feature coverage and image validation will require separate specifications.
 
