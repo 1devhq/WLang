@@ -5,6 +5,7 @@ from .core import WLangError
 from .project import load_project
 from .wgodot import roundtrip
 from .native import BACKENDS, native_run, native_flow, native_status
+from .web import serve
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="wlang",description="Experimental WC/WPY reference runtime")
@@ -31,8 +32,15 @@ def main(argv=None):
     f.add_argument("--trusted-local",action="store_true")
     f.add_argument("--timeout",type=int,default=30)
     sub.add_parser("native-status",help="list available native toolchains")
+    w=sub.add_parser("serve",help="serve a trusted WPY-generated HTML page on loopback")
+    w.add_argument("source")
+    w.add_argument("--port",type=int,default=8000)
+    w.add_argument("--trusted-local",action="store_true")
     options=p.parse_args(argv)
     try:
+        if options.command=="serve":
+            serve(options.source,options.port,trusted=options.trusted_local)
+            return 0
         if options.command=="native-status":
             for lang,path in native_status().items(): print(f"{lang}: {path or 'not installed'}")
             return 0
