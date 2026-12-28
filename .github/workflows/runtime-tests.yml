@@ -23,6 +23,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install Lua and verify native compilers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y lua5.4
+          gcc --version
+          g++ --version
+          rustc --version
+          lua5.4 -v
       - run: python -m unittest discover -s tests -v
       - run: python -m wlang check examples/mixed/wlang.json
       - run: python -m wlang run examples/mixed/wlang.json
+      - run: python -m wlang native-flow examples/native-five/wlang.json --input 5 --trusted-local
