@@ -9,7 +9,7 @@
 [Website](https://1devhq.github.io/WLang/) · [Architecture](#architecture) · [Languages](#language-catalog) · [Roadmap](#roadmap)
 
 ![Status](https://img.shields.io/badge/status-experimental-ecff70?style=flat-square&labelColor=14181d)
-![Languages](https://img.shields.io/badge/catalog_languages-21-ecff70?style=flat-square&labelColor=14181d)
+![Languages](https://img.shields.io/badge/catalog_languages-33-ecff70?style=flat-square&labelColor=14181d)
 ![Runtime](https://img.shields.io/badge/runtime-research-ecff70?style=flat-square&labelColor=14181d)
 
 </div>
@@ -57,7 +57,7 @@ flowchart TD
 
 ## Language catalog
 
-WC and WPY have experimental reference subsets. The remaining 19 languages are planned. Naming is provisional.
+WC and WPY have experimental reference subsets. The remaining 31 languages are planned. Naming is provisional.
 
 | Language | Source | Language | Source |
 | --- | --- | --- | --- |
@@ -71,7 +71,23 @@ WC and WPY have experimental reference subsets. The remaining 19 languages are p
 | WASM | WebAssembly | WR | R |
 | WRUBY | Standard Ruby | WFORTRAN | Fortran |
 | WGDSCRIPT | GDScript | WMATLAB | MATLAB |
-| WlinkS | Links Script | | |
+| WlinkS | Links Script | WBASH | Bash |
+| WPSHELL | PowerShell | WCUDA | CUDA C/C++ |
+| WGLSL | GLSL | WVHDL | VHDL |
+| WCOBOL | COBOL | WFORTH | Forth |
+| WHLSL | HLSL | WMSL | Metal Shading Language |
+| WOPENCL-C | OpenCL C | WAWK | AWK |
+| WSLANG | Slang (shader language) | | |
+
+### Specialized execution domains
+
+- **Shell and automation:** WBASH, WPSHELL and WAWK. Shell adapters must expose capability-controlled virtual environments rather than unrestricted access to the host shell.
+- **GPU compute:** WCUDA and WOPENCL-C. Explore portable GPU backends, with clearly documented device, compiler and feature limitations.
+- **Shaders:** WGLSL, WHLSL, WMSL and WSLANG. Research graphics and compute shader translation to compatible web GPU interfaces; native graphics APIs are not automatically available in browsers.
+- **Hardware description:** WVHDL. Explore bounded HDL simulation, distinct from CPU application execution or physical hardware synthesis.
+- **Business and stack languages:** WCOBOL and WFORTH.
+
+These are catalog additions, not implemented adapters or compatibility promises.
 
 ## Roadmap
 
