@@ -36,6 +36,16 @@ The five-language WC → WCPP → WRS → WPY → WLUA pipeline returns `150`, u
 
 **Only execute source you trust.** The explicit native flag does not sandbox programs. Full web integration is future work.
 
+## Hello World website with WPY
+
+```sh
+python3 -m wlang serve examples/web-hello/hello.wpy --trusted-local
+```
+
+Open http://127.0.0.1:8000/. The loopback-only development server executes the trusted WPY source to generate HTML on each request. Python runs on the host, not natively inside the browser; the server is not suitable for public deployment.
+
+[Static generated preview](https://1devhq.github.io/WLang/demo/hello-python/) · [WPY source](examples/web-hello/hello.wpy)
+
 ## Try the first prototype
 
 Requires Python 3.10+; no third-party packages.
