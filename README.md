@@ -9,7 +9,7 @@
 [Website](https://1devhq.github.io/WLang/) · [Architecture](#architecture) · [Languages](#language-catalog) · [Roadmap](#roadmap)
 
 ![Status](https://img.shields.io/badge/status-experimental-ecff70?style=flat-square&labelColor=14181d)
-![Languages](https://img.shields.io/badge/catalog_targets-109-ecff70?style=flat-square&labelColor=14181d)
+![Languages](https://img.shields.io/badge/catalog_targets-112-ecff70?style=flat-square&labelColor=14181d)
 ![Runtime](https://img.shields.io/badge/runtime-research-ecff70?style=flat-square&labelColor=14181d)
 
 </div>
@@ -175,9 +175,19 @@ The goal is interoperability using public documentation and original test fixtur
 
 ## WGODOT — Godot engine integration
 
-WGODOT is a proposed optional engine integration, distinct from WGDSCRIPT, the standalone language adapter. Its goals include scenes and nodes, rendering, physics, resource loading through WFS, and controlled WLang interoperability. Godot's MIT license permits upstream reuse with required notices; any third-party dependency obligations must also be observed. No engine is bundled or implemented yet.
+WGODOT is a proposed optional engine integration, distinct from WGDSCRIPT, the standalone language adapter. Its goals include scenes and nodes, rendering, physics, resource loading through WFS, and controlled WLang interoperability. Godot's MIT license permits upstream reuse with required notices; any third-party dependency obligations must also be observed. A small host-side bridge has been committed; it can pass an ABI integer into a Godot node using an externally installed Godot 4 executable. Local protocol tests pass, but an actual engine run has not been verified locally. No engine is bundled, and the actual WGODOT port is deferred until the WLang language runtime and build tooling are ready.
 
 See [WGODOT proposal](spec/WGODOT-0.1-PROPOSAL.md).
+
+## Planned build tooling
+
+| Target | Purpose |
+| --- | --- |
+| WMakefile | Makefile-style dependency graphs and build recipes for WLang projects |
+| WCMAKE | CMake-compatible project configuration and generation research |
+| WGCC | GCC-based compiler toolchain research for supported language targets |
+
+These are future tooling targets, not implemented compilers or additional programming languages. Build recipes and compilers must run with host-granted capabilities; arbitrary guest shell execution is not implied.
 
 ## Roadmap
 
@@ -190,7 +200,9 @@ See [WGODOT proposal](spec/WGODOT-0.1-PROPOSAL.md).
 - [ ] Expand language coverage and investigate browser embedding.
 - [ ] Specify, implement and validate the WFS virtual filesystem.
 - [ ] Implement independent VMF import/export and WHAMMER map-editing primitives.
-- [ ] Prototype optional WGODOT engine integration separately from WGDSCRIPT.
+- [ ] Complete language targets and validate their semantics, interoperability, and isolation.
+- [ ] Develop WMakefile, WCMAKE and WGCC once the language foundation is ready.
+- [ ] Port WGODOT using WLang's mature language and build facilities; the current host bridge is only a preliminary experiment.
 
 ## Contributing
 
