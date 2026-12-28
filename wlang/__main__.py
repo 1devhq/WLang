@@ -4,6 +4,7 @@ from . import __version__
 from .core import WLangError
 from .project import load_project
 from .wgodot import roundtrip
+from .native import BACKENDS, native_run, native_flow, native_status
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="wlang",description="Experimental WC/WPY reference runtime")
@@ -17,8 +18,31 @@ def main(argv=None):
             s.add_argument("--arg",type=int,action="append",default=[])
         if command=="godot-demo":
             s.add_argument("--engine",help="path to a trusted Godot 4 executable")
+    n=sub.add_parser("native-run",help="run trusted local source using a real language toolchain")
+    n.add_argument("language",choices=BACKENDS)
+    n.add_argument("source")
+    n.add_argument("--trusted-local",action="store_true")
+    n.add_argument("--timeout",type=int,default=30)
+    n.add_argument("--arg",action="append",default=[])
+    n.add_argument("--stdin",default="")
+    f=sub.add_parser("native-flow",help="run a trusted multi-language i64 pipeline")
+    f.add_argument("manifest")
+    f.add_argument("--input",type=int,required=True)
+    f.add_argument("--trusted-local",action="store_true")
+    f.add_argument("--timeout",type=int,default=30)
+    sub.add_parser("native-status",help="list available native toolchains")
     options=p.parse_args(argv)
     try:
+        if options.command=="native-status":
+            for lang,path in native_status().items(): print(f"{lang}: {path or 'not installed'}")
+            return 0
+        if options.command=="native-run":
+            output,errors=native_run(options.language,options.source,args=options.arg,stdin=options.stdin.encode("utf-8"),trusted=options.trusted_local,timeout=options.timeout)
+            sys.stdout.buffer.write(output); sys.stderr.buffer.write(errors)
+            return 0
+        if options.command=="native-flow":
+            print(native_flow(options.manifest,options.input,trusted=options.trusted_local,timeout=options.timeout))
+            return 0
         rt,entry=load_project(options.manifest,fuel=getattr(options,"fuel",10000),output=lambda value: print(f"[guest] {value}"))
         if options.command=="check":
             print(f"OK: {len(rt.modules)} modules, entry {'.'.join(entry)}")
