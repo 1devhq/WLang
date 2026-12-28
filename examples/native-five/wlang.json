@@ -1,0 +1,10 @@
+{
+  "abi": "wlang/native-flow/0.1",
+  "stages": [
+    {"name":"add","language":"WC","source":"add.wc"},
+    {"name":"multiply","language":"WCPP","source":"multiply.wcpp"},
+    {"name":"subtract","language":"WRS","source":"subtract.wrs"},
+    {"name":"square","language":"WPY","source":"square.wpy"},
+    {"name":"final","language":"WLUA","source":"final.wlua"}
+  ]
+}
