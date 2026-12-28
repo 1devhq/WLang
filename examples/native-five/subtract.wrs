@@ -1,0 +1,11 @@
+use std::io::{self, Read};
+struct Step { offset: i64 }
+impl Step {
+    fn apply(&self, x: i64) -> Option<i64> { x.checked_sub(self.offset) }
+}
+fn main() {
+    let mut input = String::new();
+    io::stdin().read_to_string(&mut input).unwrap();
+    let x: i64 = input.trim().parse().unwrap();
+    println!("{}", Step { offset: 4 }.apply(x).unwrap());
+}
