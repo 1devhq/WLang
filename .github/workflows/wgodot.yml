@@ -1,0 +1,47 @@
+name: WGODOT engine smoke test
+
+on:
+  push:
+    paths:
+      - 'wlang/**'
+      - 'tests/**'
+      - 'examples/**'
+      - '.github/workflows/wgodot.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download official Godot 4.5.1 and verify release digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset=Godot_v4.5.1-stable_linux.x86_64.zip
+          repo=godotengine/godot-builds
+          tag=4.5.1-stable
+          mkdir -p "$RUNNER_TEMP/godot"
+          cd "$RUNNER_TEMP/godot"
+          gh release download "$tag" --repo "$repo" --pattern "$asset"
+          digest=$(gh api "repos/$repo/releases/tags/$tag" --jq ".assets[] | select(.name == \"$asset\") | .digest")
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          printf '%s  %s\n' "${digest#sha256:}" "$asset" | sha256sum -c -
+          unzip -q "$asset"
+          engine="$PWD/Godot_v4.5.1-stable_linux.x86_64"
+          chmod +x "$engine"
+          echo "GODOT4=$engine" >> "$GITHUB_ENV"
+      - name: Test real engine bridge
+        run: python -m unittest discover -s tests -v
+      - name: Exercise mixed WC/WPY project with Godot
+        run: python -m wlang godot-demo examples/mixed/wlang.json
