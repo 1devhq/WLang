@@ -6,7 +6,7 @@
 
 **A research project for a multilingual web runtime.**
 
-[Website](https://1devhq.github.io/WLang/) · [Architecture](#architecture) · [Languages](#language-catalog) · [Roadmap](#roadmap)
+[Website](https://1devhq.github.io/WLang/) · [Showcase](https://1devhq.github.io/WLang/showcase/) · [Architecture](#architecture) · [Languages](#language-catalog) · [Roadmap](#roadmap)
 
 ![Status](https://img.shields.io/badge/status-experimental-ecff70?style=flat-square&labelColor=14181d)
 ![Languages](https://img.shields.io/badge/catalog_targets-112-ecff70?style=flat-square&labelColor=14181d)
@@ -44,7 +44,9 @@ python3 -m wlang serve examples/web-hello/hello.wpy --trusted-local
 
 Open http://127.0.0.1:8000/. The loopback-only development server executes the trusted WPY source to generate HTML on each request. Python runs on the host, not natively inside the browser; the server is not suitable for public deployment.
 
-[Static generated preview](https://1devhq.github.io/WLang/demo/hello-python/) · [WPY source](examples/web-hello/hello.wpy)
+[Static generated preview](https://1devhq.github.io/WLang/demo/hello-python/) · [Full Python and generated HTML source](https://1devhq.github.io/WLang/demo/hello-python/source.html) · [WPY source](examples/web-hello/hello.wpy)
+
+Explore all five [Hello World source-code pages](https://1devhq.github.io/WLang/showcase/). Each includes the original source, run command and locally recorded output. Regenerate the static showcase from the repository root with `python3 tools/generate_showcase.py`.
 
 ## Try the first prototype
 
