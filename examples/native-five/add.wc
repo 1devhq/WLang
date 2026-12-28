@@ -1,0 +1,11 @@
+#include <stdint.h>
+#include <inttypes.h>
+#include <stdio.h>
+struct pair { int64_t x, y; };
+int main(void) {
+    struct pair p = {0, 3};
+    if (scanf("%" SCNd64, &p.x) != 1 || p.x > INT64_MAX-p.y) return 1;
+    const struct pair *q = &p;
+    printf("%" PRId64 "\n", q->x+q->y);
+    return 0;
+}
