@@ -1,11 +1,15 @@
 # WGODOT 0.1 — Godot engine integration proposal
 
-Status: proposed, not implemented. No Godot source or binary is included.
+Status: full engine port deferred. No Godot source or binary is included. A small optional host-side bridge has been committed; it passes one checked integer to a Godot node via an external executable. Local protocol tests pass; real-engine CI is configured but not yet validated here.
 
 WGODOT targets an integration of the Godot engine's scene, node, rendering,
 physics, input and resource systems into the WLang environment. WGDSCRIPT is
 a separate language adapter; it may eventually be used independently of
 the engine, while WGODOT exposes engine functionality to WLang modules.
+
+## Development order
+
+Finish the WLang language runtime and its planned build tooling before attempting the full WGODOT port. Prefer implementing integration in WLang's own supported languages once they are sufficiently complete. The preliminary Python host bridge is only an experiment, not the intended final architecture.
 
 ## Planned integration
 
