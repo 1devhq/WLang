@@ -9,7 +9,7 @@
 [Website](https://1devhq.github.io/WLang/) · [Architecture](#architecture) · [Languages](#language-catalog) · [Roadmap](#roadmap)
 
 ![Status](https://img.shields.io/badge/status-experimental-ecff70?style=flat-square&labelColor=14181d)
-![Languages](https://img.shields.io/badge/catalog_languages-61-ecff70?style=flat-square&labelColor=14181d)
+![Languages](https://img.shields.io/badge/catalog_targets-86-ecff70?style=flat-square&labelColor=14181d)
 ![Runtime](https://img.shields.io/badge/runtime-research-ecff70?style=flat-square&labelColor=14181d)
 
 </div>
@@ -57,7 +57,7 @@ flowchart TD
 
 ## Language catalog
 
-WC and WPY have experimental reference subsets. The remaining 59 languages are planned. Naming is provisional.
+WC and WPY have experimental reference subsets. The remaining 83 language/instruction targets are planned; WFS is a separate proposed filesystem format. Naming is provisional.
 
 | Language | Source | Language | Source |
 | --- | --- | --- | --- |
@@ -91,7 +91,19 @@ WC and WPY have experimental reference subsets. The remaining 59 languages are p
 | WSV | SystemVerilog | WWGSL | WGSL |
 | WISPC | ISPC | WBF | Brainfuck |
 | WBIN | Binary instructions | WWS | Whitespace |
-| WPI | Piet |  |  |
+| WPI | Piet | WNASM | x86 Assembly |
+| WARMASM | ARM Assembly | WRVASM | RISC-V Assembly |
+| WOBJ-C | Objective-C | WOBJC++ | Objective-C++ |
+| WCRYSTAL | Crystal | WBASIC | BASIC |
+| WZ80 | Z80 Assembly | WAPL | APL |
+| WJ | J | WQ | q |
+| WGROOVY | Groovy | WCLJ | Clojure |
+| WOC | Oberon | WSOL | Solidity |
+| WRED | Red | WCHAR | ChaiScript |
+| WSMALLTALK | Smalltalk | WLOGO | Logo |
+| WROCKSTAR | Rockstar | WMALBOLGE | Malbolge |
+| WBEFUNGE | Befunge | WCHEF | Chef |
+| WLOLCODE | LOLCODE |  |  |
 
 ### Specialized execution domains
 
@@ -102,11 +114,23 @@ WC and WPY have experimental reference subsets. The remaining 59 languages are p
 - **Business and stack languages:** WCOBOL and WFORTH.
 - **Databases:** WSQL. Explore local, capability-controlled SQL execution and typed data interoperability.
 - **Parallel computing:** WISPC. Explore bounded data-parallel execution.
-- **Binary instructions:** WBIN. Requires an explicitly defined ISA and isolated execution model; never unrestricted native host execution.
+- **Binary instructions and assembly:** WBIN, WNASM, WARMASM, WRVASM and WZ80. Requires an explicitly defined ISA and isolated execution model; never unrestricted native host execution.
 - **Esoteric languages:** WBF, WWS and WPI. Explore bounded interpreters, including Whitespace source and Piet image programs.
 - **Existing web languages:** JavaScript and TypeScript interoperability is a goal, but WJS and WTS are not separate WLang catalog entries.
 
 These are catalog additions, not implemented adapters or compatibility promises.
+
+## WFS — Web Filesystem
+
+WFS is a proposed literal filesystem image format and virtual filesystem subsystem, not a programming language. It would let a web application carry a mountable hierarchy of files and directories, shared across authorized WLang modules.
+
+- Proposed `.wfs` portable image format.
+- Read-only base mounts; optional quota-limited copy-on-write overlays.
+- File/directory operations through the capability-controlled shared host ABI.
+- Browser persistence through approved storage backends where available, never unrestricted host disk access.
+- No automatic execution of files inside images.
+
+See [WFS 0.1 proposal](spec/WFS-0.1-PROPOSAL.md). WFS is not implemented.
 
 ## Roadmap
 
@@ -117,6 +141,7 @@ These are catalog additions, not implemented adapters or compatibility promises.
 - [ ] Add controlled web APIs and resource limits.
 - [ ] Benchmark against comparable WASM and JavaScript implementations.
 - [ ] Expand language coverage and investigate browser embedding.
+- [ ] Specify, implement and validate the WFS virtual filesystem.
 
 ## Contributing
 
