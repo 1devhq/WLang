@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Wrob
+Comment=Chromium-powered WLang research browser
+Exec=wrob %u
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true
