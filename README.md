@@ -9,7 +9,7 @@
 [Website](https://1devhq.github.io/WLang/) · [Architecture](#architecture) · [Languages](#language-catalog) · [Roadmap](#roadmap)
 
 ![Status](https://img.shields.io/badge/status-experimental-ecff70?style=flat-square&labelColor=14181d)
-![Languages](https://img.shields.io/badge/catalog_targets-107-ecff70?style=flat-square&labelColor=14181d)
+![Languages](https://img.shields.io/badge/catalog_targets-108-ecff70?style=flat-square&labelColor=14181d)
 ![Runtime](https://img.shields.io/badge/runtime-research-ecff70?style=flat-square&labelColor=14181d)
 
 </div>
@@ -167,6 +167,12 @@ WLang proposes 20 filesystem targets and two virtual-memory backing targets. Fil
 
 **WSWAP and WPAGINGFILE** are proposed backing stores for guest virtual memory, not filesystems. They must never mount, read or alter the actual host OS swap partition or paging file. All external filesystem formats are planned; writable support, feature coverage and image validation will require separate specifications.
 
+## WHAMMER — Map editing subsystem
+
+WHAMMER is a proposed independently implemented, Source-compatible level editing subsystem, not a programming language. It targets original and user-authorized maps, with VMF import/export, brush geometry, entity connections, an original editor UI, WFS storage, and an independent WebGPU viewport.
+
+The goal is interoperability using public documentation and original test fixtures, without copying Valve SDK code, proprietary UI, game assets or maps. No Source engine or proprietary toolchain is bundled. See [WHAMMER proposal](spec/WHAMMER-0.1-PROPOSAL.md).
+
 ## Roadmap
 
 - [x] Publish initial execution, threat model and ABI specifications.
@@ -177,6 +183,7 @@ WLang proposes 20 filesystem targets and two virtual-memory backing targets. Fil
 - [ ] Benchmark against comparable WASM and JavaScript implementations.
 - [ ] Expand language coverage and investigate browser embedding.
 - [ ] Specify, implement and validate the WFS virtual filesystem.
+- [ ] Implement independent VMF import/export and WHAMMER map-editing primitives.
 
 ## Contributing
 
