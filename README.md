@@ -20,7 +20,21 @@
 
 WLang explores making source languages first-class participants in web execution. Instead of requiring every source language to be translated into WebAssembly before deployment, WLang aims to support language-specific execution engines with a shared, capability-aware web interface and interoperability model. WebAssembly remains a supported format in its own right.
 
-> **Project status:** v0.1 experimental CLI reference runtime. WC and WPY have executable, restricted expression subsets. No production sandbox, native compiler, browser integration, or performance guarantees are claimed.
+> **Project status:** v0.2 experimental CLI runtime. WC, WCPP, WRS, WPY and WLUA now have real installed-toolchain backends for trusted local source. WC and WPY also retain the restricted reference subsets. Native mode is not an untrusted-code sandbox; browser integration and web APIs are not implemented.
+
+## Try native execution (v0.2)
+
+Install GCC/G++, rustc, Python 3 and Lua (5.3+; 5.4 recommended), then run:
+
+```sh
+python3 -m wlang native-status
+python3 -m wlang native-run WC examples/native-five/add.wc --stdin 7 --trusted-local
+python3 -m wlang native-flow examples/native-five/wlang.json --input 5 --trusted-local
+```
+
+The five-language WC → WCPP → WRS → WPY → WLUA pipeline returns `150`, using actual compiler/interpreter processes without WASM. See [Native runtime 0.2](spec/NATIVE-0.2.md) for the stdio i64 protocol, capabilities and limitations.
+
+**Only execute source you trust.** The explicit native flag does not sandbox programs. Full web integration is future work.
 
 ## Try the first prototype
 
@@ -57,7 +71,7 @@ flowchart TD
 
 ## Language catalog
 
-WC and WPY have experimental reference subsets. The remaining 83 language/instruction targets are planned; 20 filesystem targets and two virtual-memory backing targets are separate storage proposals. Naming is provisional.
+Five targets have executable trusted-local toolchain adapters: WC, WCPP, WRS, WPY and WLUA. WC and WPY also have restricted reference subsets. The remaining 80 language/instruction targets are planned; 20 filesystem targets and two virtual-memory backing targets are separate storage proposals. Naming is provisional.
 
 | Language | Source | Language | Source |
 | --- | --- | --- | --- |
@@ -193,7 +207,8 @@ These are future tooling targets, not implemented compilers or additional progra
 
 - [x] Publish initial execution, threat model and ABI specifications.
 - [x] Implement restricted WC and WPY reference interpreters with capability checks.
-- [ ] Add stronger process isolation and a WRS adapter.
+- [x] Implement trusted-local WC, WCPP, WRS, WPY and WLUA toolchain adapters with a five-language i64 process pipeline.
+- [ ] Add stronger process isolation and a sandboxed WRS adapter.
 - [x] Demonstrate typed calls between WC and WPY.
 - [ ] Add controlled web APIs and resource limits.
 - [ ] Benchmark against comparable WASM and JavaScript implementations.
