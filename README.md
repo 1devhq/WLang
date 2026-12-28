@@ -11,6 +11,7 @@
 ![Status](https://img.shields.io/badge/status-experimental-ecff70?style=flat-square&labelColor=14181d)
 ![Languages](https://img.shields.io/badge/catalog_targets-112-ecff70?style=flat-square&labelColor=14181d)
 ![Runtime](https://img.shields.io/badge/runtime-research-ecff70?style=flat-square&labelColor=14181d)
+[![License: 1License 1.0](https://img.shields.io/badge/license-1License%201.0-ecff70?style=flat-square&labelColor=14181d)](LICENSE)
 
 </div>
 
@@ -50,11 +51,7 @@ Explore all five [Hello World showcase pages](https://1devhq.github.io/WLang/sho
 
 ## Wrob browser
 
-[Wrob](wrob/) is an independent Chromium-powered desktop browser written in
-C++ using Qt WebEngine. Its first experimental build includes tabs, a native
-address bar and an in-process WLang Lab for restricted WC, WCPP, WRS, WPY and
-WLUA source. Full language support and automatic web-module execution are not
-implemented. See [build and usage instructions](wrob/README.md).
+[Wrob](https://github.com/1devhq/Wrob) is the standalone research browser project, planned to use [Brow](https://github.com/1devhq/Brow), the native LLM-first GUI framework. The [initial Qt-based prototype](wrob/) remains available for reference; it includes tabs, navigation, and a restricted in-process WLang Lab. Full language support and automatic web-module execution are not implemented.
 
 ## Try the first prototype
 
@@ -250,3 +247,9 @@ Research, feasibility discussions, threat modeling and reproducible experiments 
 **WLang** · An experimental project by [1dev](https://github.com/1devhq)
 
 </div>
+
+## License
+
+WLang's original material from this licensing update onward is provided under [1License 1.0](LICENSE), a custom source-available license permitting commercial use and independently licensed applications, requiring reciprocal licensing and source access for redistributed covered modifications, and prohibiting direct monetary sale of WLang itself and its forks.
+
+Previously granted rights are not revoked: versions already received under GPLv2 remain available under that license. The [last pre-transition license](https://github.com/1devhq/WLang/blob/4e21f8c6e13ecb7eddc9848b2d46fecd44a522ff/LICENSE) is preserved in Git history. Third-party material, dependencies and notices retain their own licenses. 1License is not OSI-approved; legal review is recommended before distributing combined works.
