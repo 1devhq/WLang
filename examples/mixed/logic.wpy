@@ -1,0 +1,5 @@
+def increment(x: int) -> int:
+    return x + 1
+
+def main() -> int:
+    return emit(wcall("math", "roundtrip", wcall("math", "scale", 6, 7)))
