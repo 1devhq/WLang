@@ -9,7 +9,7 @@
 [Website](https://1devhq.github.io/WLang/) · [Architecture](#architecture) · [Languages](#language-catalog) · [Roadmap](#roadmap)
 
 ![Status](https://img.shields.io/badge/status-experimental-ecff70?style=flat-square&labelColor=14181d)
-![Languages](https://img.shields.io/badge/planned_languages-21-ecff70?style=flat-square&labelColor=14181d)
+![Languages](https://img.shields.io/badge/catalog_languages-21-ecff70?style=flat-square&labelColor=14181d)
 ![Runtime](https://img.shields.io/badge/runtime-research-ecff70?style=flat-square&labelColor=14181d)
 
 </div>
@@ -20,7 +20,22 @@
 
 WLang explores making source languages first-class participants in web execution. Instead of requiring every source language to be translated into WebAssembly before deployment, WLang aims to support language-specific execution engines with a shared, capability-aware web interface and interoperability model. WebAssembly remains a supported format in its own right.
 
-> **Project status:** concept and architecture research. No working runtime, production browser integration, performance guarantees, or working language adapters are claimed yet.
+> **Project status:** v0.1 experimental CLI reference runtime. WC and WPY have executable, restricted expression subsets. No production sandbox, native compiler, browser integration, or performance guarantees are claimed.
+
+## Try the first prototype
+
+Requires Python 3.10+; no third-party packages.
+
+```sh
+git clone https://github.com/1devhq/WLang.git
+cd WLang
+python3 -m wlang check examples/mixed/wlang.json
+python3 -m wlang run examples/mixed/wlang.json
+python3 -m unittest discover -s tests -v
+```
+
+The mixed example calls WC from WPY, then WPY from WC. Its result is `43`.
+The two frontends parse source into a shared, bounded interpreter without WASM or unrestricted guest execution. See [ABI 0.1](spec/ABI-0.1.md) for the implemented grammar, semantics, limits and threat model.
 
 ## Architecture
 
@@ -42,7 +57,7 @@ flowchart TD
 
 ## Language catalog
 
-All entries are planned. Naming is provisional.
+WC and WPY have experimental reference subsets. The remaining 19 languages are planned. Naming is provisional.
 
 | Language | Source | Language | Source |
 | --- | --- | --- | --- |
@@ -60,9 +75,10 @@ All entries are planned. Naming is provisional.
 
 ## Roadmap
 
-- [ ] Publish initial execution, threat model and ABI specifications.
-- [ ] Implement a sandboxed host and minimal WC / WRS / WPY adapters.
-- [ ] Demonstrate typed calls between languages.
+- [x] Publish initial execution, threat model and ABI specifications.
+- [x] Implement restricted WC and WPY reference interpreters with capability checks.
+- [ ] Add stronger process isolation and a WRS adapter.
+- [x] Demonstrate typed calls between WC and WPY.
 - [ ] Add controlled web APIs and resource limits.
 - [ ] Benchmark against comparable WASM and JavaScript implementations.
 - [ ] Expand language coverage and investigate browser embedding.
