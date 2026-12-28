@@ -1,0 +1,6 @@
+class Operation:
+    def __call__(self, number: int) -> int:
+        return number ** 2
+
+value = int(input())
+print(Operation()(value))
